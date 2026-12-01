@@ -1,6 +1,6 @@
 /* Kostify vanilla frontend — HTML/CSS/JavaScript, Spring Boot REST API */
 // const API = 'http://localhost:8080/api';
-const API_BASE_URL = "https://website-kostify-production.up.railway.app";
+const API = "https://website-kostify-production.up.railway.app";
 const $ = (s,root=document)=>root.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = ()=>new Date().toISOString().slice(0,10);
