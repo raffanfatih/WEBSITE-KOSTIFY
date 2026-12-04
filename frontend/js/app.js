@@ -209,7 +209,7 @@ function rolePage() {
     <p class="auth-sub">Kostify melayani pengelola dan penghuni kos. Pilih peran Anda untuk melanjutkan.</p>
     <div class="role-grid">
       <article class="role-card">
-        <div class="role-icon">𖠿</div>
+        <div class="role-icon">⛊</div>
         <h2>Pengelola</h2>
         <p>Kelola kamar, penghuni, kontrak, pembayaran, dan keluhan kos dalam satu tempat.</p>
         <ul>
