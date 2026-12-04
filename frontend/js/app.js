@@ -209,7 +209,7 @@ function rolePage() {
     <p class="auth-sub">Kostify melayani pengelola dan penghuni kos. Pilih peran Anda untuk melanjutkan.</p>
     <div class="role-grid">
       <article class="role-card">
-        <div class="role-icon">▦</div>
+        <div class="role-icon">𖠿</div>
         <h2>Pengelola</h2>
         <p>Kelola kamar, penghuni, kontrak, pembayaran, dan keluhan kos dalam satu tempat.</p>
         <ul>
@@ -382,10 +382,10 @@ function dashboard(tenant = false) {
   return `
     ${heading('Selamat datang di Kostify 👋', 'Pantau kondisi hunian dan aktivitas pengelolaan kos Anda.')}
     <div class="stats">
-      ${stat('Total Kamar', c.rooms.length, '▦', `${occupied} kamar terisi`)}
+      ${stat('Total Kamar', c.rooms.length, '𖠿', `${occupied} kamar terisi`)}
       ${stat('Total Penghuni', c.tenants.length, '♙', 'Data penghuni terdaftar')}
-      ${stat('Tagihan Belum Lunas', unpaid, '◉', 'Perlu dipantau')}
-      ${stat('Keluhan Aktif', waiting, '☷', 'Menunggu atau diproses')}
+      ${stat('Tagihan Belum Lunas', unpaid, '$', 'Perlu dipantau')}
+      ${stat('Keluhan Aktif', waiting, '⚠︎', 'Menunggu atau diproses')}
     </div>
     <div class="grid-2">
       <div class="panel">
@@ -407,21 +407,21 @@ function dashboard(tenant = false) {
         </div>
         <div class="panel-body quick-list">
           <div class="quick-item">
-            <span class="stat-ico">◉</span>
+            <span class="stat-ico">$</span>
             <div>
               <strong>${unpaid} pembayaran belum lunas</strong>
               <small>Pantau status pembayaran bulanan</small>
             </div>
           </div>
           <div class="quick-item">
-            <span class="stat-ico">☷</span>
+            <span class="stat-ico">⚠︎</span>
             <div>
               <strong>${waiting} keluhan belum selesai</strong>
               <small>Tinjau keluhan dari penghuni</small>
             </div>
           </div>
           <div class="quick-item">
-            <span class="stat-ico">▦</span>
+            <span class="stat-ico">𖠿</span>
             <div>
               <strong>${c.rooms.length - occupied} kamar tidak terisi</strong>
               <small>Periksa ketersediaan kamar</small>
@@ -772,9 +772,9 @@ function tenantHome() {
   return `
     ${heading(`Halo, ${esc(t?.nama || state.user?.username || 'Penghuni')} 👋`, 'Selamat datang di portal penghuni Kostify.')}
     <div class="stats">
-      ${stat('Kamar Saya', room?.idKamar || '—', '▦', room?.lokasi || 'Belum ada kamar aktif')}
-      ${stat('Tagihan', payments.filter(p => !/lunas/i.test(p.statusPembayaran)).length, '◉', 'Tagihan belum lunas')}
-      ${stat('Keluhan', complaints.length, '☷', 'Keluhan yang pernah dikirim')}
+      ${stat('Kamar Saya', room?.idKamar || '—', '𖠿', room?.lokasi || 'Belum ada kamar aktif')}
+      ${stat('Tagihan', payments.filter(p => !/lunas/i.test(p.statusPembayaran)).length, '$', 'Tagihan belum lunas')}
+      ${stat('Keluhan', complaints.length, '⚠︎', 'Keluhan yang pernah dikirim')}
       ${stat('Status Kontrak', ct?.statusKontrak || '—', '▤', ct ? `Mulai ${dateID(ct.tanggalMulai)}` : 'Tidak ada kontrak aktif')}
     </div>
     <div class="grid-2">
@@ -795,11 +795,11 @@ function tenantHome() {
         <div class="panel-head"><h3>Akses Cepat</h3></div>
         <div class="panel-body quick-list">
           <a class="quick-item" href="#/p/pembayaran" style="text-decoration:none;color:inherit">
-            <span class="stat-ico">◉</span>
+            <span class="stat-ico">$</span>
             <strong>Lihat tagihan pembayaran</strong>
           </a>
           <a class="quick-item" href="#/p/keluhan" style="text-decoration:none;color:inherit">
-            <span class="stat-ico">☷</span>
+            <span class="stat-ico">⚠︎</span>
             <strong>Kirim keluhan baru</strong>
           </a>
         </div>
